@@ -1,0 +1,19 @@
+// Docs: https://containers.dev/implementors/json_reference/
+{
+  "name": "Rust",
+  "image": "mcr.microsoft.com/devcontainers/rust:2-trixie",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "vadimcn.vscode-lldb"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "rust-analyzer.check.command": "clippy"
+      }
+    }
+  },
+  "postCreateCommand": "rustup component add clippy rustfmt && cargo --version && cargo fetch"
+}
